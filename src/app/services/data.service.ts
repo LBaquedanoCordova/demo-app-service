@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Observable, of, delay } from 'rxjs';
 import { environment } from '../../environments/environment';
 
@@ -27,7 +28,9 @@ export class DataService {
     },
   ]);
 
-  getAzureServices(): Observable<AzureService[]> {
+  azureServicesSignal = toSignal(this.getAzureServices(), { initialValue: [] });
+
+  private getAzureServices(): Observable<AzureService[]> {
     const services: AzureService[] = [
       {
         id: '1',
